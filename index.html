@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To My Favorite Person</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="bgMusic" src="love-song.mp3" loop preload="auto"></audio>
+  <!-- Ambient starfield, purely decorative -->
+  <div class="stars" id="stars"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow">Happy Anniversary!!</p>
+    <h1 class="hero-title">Love <br> ⸜(｡˃ ᵕ ˂ )⸝♡</h1>
+    <p class="hero-sub">with all my love, [Your Name] 💗</p>
+
+    <div class="counter" id="counter">
+      <div class="counter-units">
+        <div class="counter-unit">
+          <span class="counter-value" id="count-years">0</span>
+          <span class="counter-unit-label">yrs</span>
+        </div>
+        <div class="counter-unit">
+          <span class="counter-value" id="count-days">000</span>
+          <span class="counter-unit-label">days</span>
+        </div>
+        <div class="counter-unit">
+          <span class="counter-value" id="count-hours">00</span>
+          <span class="counter-unit-label">hrs</span>
+        </div>
+        <div class="counter-unit">
+          <span class="counter-value" id="count-minutes">00</span>
+          <span class="counter-unit-label">min</span>
+        </div>
+        <div class="counter-unit">
+          <span class="counter-value" id="count-seconds">00</span>
+          <span class="counter-unit-label">sec</span>
+        </div>
+      </div>
+      <span class="counter-label">of being yours</span>
+    </div>
+
+    <a href="#timeline" class="scroll-cue">↓ scroll for the sweet stuff</a>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline" id="timeline">
+    <h2 class="section-title">Little moments I keep close to my heart</h2>
+
+    <!-- Each .star-node is one memory. Duplicate the block to add more. -->
+    <div class="star-node">
+      <div class="star-dot"></div>
+      <div class="star-content">
+        <span class="star-date">[June 2022]</span>
+        <h3>The day we met</h3>
+        <p>- Maupay nak kakaon ha Crispy King while ikaw nalilisang kay ha luyo Puregold agi an jeep.·°՞(≧ᗜ≦)՞°·.!!</p>
+      </div>
+    </div>
+
+    <div class="star-node">
+      <div class="star-dot"></div>
+      <div class="star-content">
+        <span class="star-date">[August 2023]</span>
+        <h3>The most memorable</h3>
+        <p>- An gin lanat kitan ayam, hapit la kita dai magin ala-ala (ᵕó_ò), pero didto anay ak katurog adto kadali, idk kun naka numdom kapa (˶ˆᗜˆ˵). </p>
+      </div>
+    </div>
+
+    <div class="star-node">
+      <div class="star-dot"></div>
+      <div class="star-content">
+        <span class="star-date">[Monthless and Yearless]</span>
+        <h3>The best date</h3>
+        <p>- Pinaka simple pero amazing yon kay after ta snack ha madison, pinauli kitan tarithi tas tigda umuran kusog, me nagin human payong nimo ꉂ (≧ヮ≦).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <h2 class="section-title">Cute moments, saved forever</h2>
+    <div class="gallery-grid">
+      <!-- Each figure is a "cover" for one photo set. Edit the images in the
+           galleryData object in script.js to add your real photos for each year. -->
+      <figure class="gallery-cover" data-gallery="year1" tabindex="0" role="button" aria-label="Open our first year photos">
+        <span class="gallery-header">Year 01</span>
+        <img src="year1-cover.png" alt="Cover photo for our first year together">
+        <figcaption>our first year 🩷</figcaption>
+      </figure>
+      <figure class="gallery-cover" data-gallery="year2" tabindex="0" role="button" aria-label="Open our second year photos">
+        <span class="gallery-header">Year 02</span>
+        <img src="year2-cover.jpg" alt="Cover photo for our second year together">
+        <figcaption>our second year 🩷</figcaption>
+      </figure>
+      <figure class="gallery-cover" data-gallery="year3" tabindex="0" role="button" aria-label="Open our third year photos">
+        <span class="gallery-header">Year 03</span>
+        <img src="year3-cover.png" alt="Cover photo for our third year together">
+        <figcaption>our third year 🩷</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX (shared by all gallery sets) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">✕</button>
+      <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <section class="letter-section">
+    <h2 class="section-title">A little letter, just for you</h2>
+
+    <div class="envelope" id="envelope">
+      <div class="envelope-face">
+        <span>tap to open, cutie</span>
+      </div>
+      <div class="letter-paper" id="letterPaper">
+        <p>
+          Hello love, happy anniversary, its been 4 years na since then. It was fun, sad, heartbreaking, exciting, romantic, dry, and madami pang nanabo, pero bisan man sugad, i am VERY GRATEFUL kan Lord nga nakilala ko ikaw, damo nak nabaruan haat relationship, and i will use this learnings haat tiarabot pa na years. Damon up and downs, but we are still here, i am SO HAPPY, nat mga little moments, i tresure them a lot. Thank you love for being there for me all the time, i am blessed magka mayda partner sugad haim, loving, caring, patient, wise, child ni Lord, pretty nga cutie, ngan dragon (ᵕ—ᴗ—). I love you so much ga, i really do, diri enough it words to exlain how much i love you. Again, happy 4th anniversary, love!! 
+        </p>
+        <p class="signature">— Marc</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>made with love, one heart at a time 💗</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
